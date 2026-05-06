@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#FFD700">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Glücksrad">
+  <title>Glücksrad 🎡</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════ STARTSEITE ══════════════════ -->
+  <div id="page-home" class="page active">
+    <div class="home-content">
+      <div class="home-header">
+        <h1>🎡 Glücksrad</h1>
+        <p class="subtitle">Spieleboys Edition</p>
+      </div>
+      <div class="menu-cards">
+        <button class="menu-card freizeit" data-nav="freizeit">
+          <span class="menu-icon">🏄</span>
+          <div class="menu-text">
+            <span class="menu-title">Random Freizeit</span>
+            <span class="menu-sub">8 zufällige Aktivitäten</span>
+          </div>
+          <span class="menu-arrow">›</span>
+        </button>
+        <button class="menu-card strafen" data-nav="strafen">
+          <span class="menu-icon">⚡</span>
+          <div class="menu-text">
+            <span class="menu-title">Rad der Strafen</span>
+            <span class="menu-sub">Für die Verlierer der Runde</span>
+          </div>
+          <span class="menu-arrow">›</span>
+        </button>
+        <button class="menu-card custom" data-nav="custom">
+          <span class="menu-icon">✏️</span>
+          <div class="menu-text">
+            <span class="menu-title">Benutzerdefiniertes Rad</span>
+            <span class="menu-sub">Eigene Einträge hinzufügen</span>
+          </div>
+          <span class="menu-arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ FREIZEIT ══════════════════ -->
+  <div id="page-freizeit" class="page">
+    <div class="subpage">
+      <div class="page-header">
+        <button class="back-btn" data-nav="home">← Zurück</button>
+        <h2>🏄 Random Freizeit</h2>
+      </div>
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <canvas id="wheel-freizeit" class="wheel-canvas"></canvas>
+      </div>
+      <p class="pool-info" id="info-freizeit">Lade…</p>
+      <div class="buttons">
+        <button id="rand-freizeit" class="btn-rand" disabled>🎲 Randomisieren</button>
+        <button id="spin-freizeit" class="btn-spin" disabled>🔄 Drehen!</button>
+      </div>
+      <p class="hint">Erst randomisieren – dann drehen!</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════ STRAFEN ══════════════════ -->
+  <div id="page-strafen" class="page">
+    <div class="subpage">
+      <div class="page-header">
+        <button class="back-btn" data-nav="home">← Zurück</button>
+        <h2>⚡ Rad der Strafen</h2>
+      </div>
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <canvas id="wheel-strafen" class="wheel-canvas"></canvas>
+      </div>
+      <p class="pool-info" id="info-strafen">Lade…</p>
+      <div class="buttons">
+        <button id="rand-strafen" class="btn-rand" disabled>🎲 Randomisieren</button>
+        <button id="spin-strafen" class="btn-spin btn-spin-red" disabled>⚡ Drehen!</button>
+      </div>
+      <p class="hint">Erst randomisieren – dann drehen!</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════ CUSTOM ══════════════════ -->
+  <div id="page-custom" class="page">
+    <div class="subpage subpage-wide">
+      <div class="page-header">
+        <button class="back-btn" data-nav="home">← Zurück</button>
+        <h2>✏️ Benutzerdefiniertes Rad</h2>
+      </div>
+      <div class="custom-layout">
+
+        <!-- Linkes Panel: Eingabe + Liste -->
+        <div class="custom-input-panel">
+          <div class="input-row">
+            <input
+              type="text"
+              id="custom-input"
+              placeholder="Eintrag hinzufügen…"
+              maxlength="30"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            >
+            <button id="custom-add-btn" class="add-btn" aria-label="Hinzufügen">+</button>
+          </div>
+          <ul id="custom-list" class="custom-list" aria-label="Einträge"></ul>
+          <p class="custom-count" id="custom-count">Noch keine Einträge</p>
+        </div>
+
+        <!-- Rechtes Panel: Rad + Buttons -->
+        <div class="custom-wheel-panel">
+          <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <canvas id="wheel-custom" class="wheel-canvas"></canvas>
+          </div>
+          <div class="buttons">
+            <button id="spin-custom" class="btn-spin" disabled>🔄 Drehen!</button>
+          </div>
+          <p class="hint">Einträge hinzufügen – dann drehen!</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ ERGEBNIS-OVERLAY (geteilt) ══════════════════ -->
+  <div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji" aria-hidden="true">🎉</div>
+      <p class="result-label" id="resultLabel">Das Glücksrad hat entschieden:</p>
+      <p class="result-name" id="resultName"></p>
+      <button class="close-btn" id="closeResult">Weiter spielen</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
